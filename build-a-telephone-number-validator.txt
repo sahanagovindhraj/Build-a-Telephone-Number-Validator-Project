@@ -1,0 +1,138 @@
+** start of index.html **
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US Telephone Number Validator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>US Telephone Number Validator</h1>
+        <input type="text" id="user-input" placeholder="Enter US phone number">
+        <div class="buttons">
+            <button id="check-btn">Check</button>
+            <button id="clear-btn">Clear</button>
+        </div>
+        <div id="results-div"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+** end of index.html **
+
+** start of script.js **
+
+const userInput = document.getElementById('user-input');
+const checkBtn = document.getElementById('check-btn');
+const clearBtn = document.getElementById('clear-btn');
+const resultsDiv = document.getElementById('results-div');
+
+// Regular expression for US phone numbers
+const phoneRegex = /^(1\s?)?(\(\d{3}\)|\d{3})([\s\-]?)\d{3}([\s\-]?)\d{4}$/;
+
+checkBtn.addEventListener('click', () => {
+    const input = userInput.value.trim();
+
+    if (input === '') {
+        alert("Please provide a phone number");
+        return;
+    }
+
+    if (phoneRegex.test(input)) {
+        resultsDiv.textContent = `Valid US number: ${input}`;
+    } else {
+        resultsDiv.textContent = `Invalid US number: ${input}`;
+    }
+});
+
+clearBtn.addEventListener('click', () => {
+    resultsDiv.textContent = '';
+    userInput.value = '';
+});
+
+
+** end of script.js **
+
+** start of styles.css **
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+#check-btn {
+    background-color: #28a745;
+    color: white;
+}
+
+#check-btn:hover {
+    background-color: #218838;
+}
+
+#clear-btn {
+    background-color: #dc3545;
+    color: white;
+}
+
+#clear-btn:hover {
+    background-color: #c82333;
+}
+
+#results-div {
+    font-size: 16px;
+    color: #333;
+    word-break: break-word;
+}
+
+
+** end of styles.css **
+
